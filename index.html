@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Комбинации клавиш для программиста</title>
+    <style>
+        /* ===== ОБЩИЕ СТИЛИ И СБРОС ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #1e3c72 100%);
+            color: #2c3e50;
+            line-height: 1.7;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        /* ===== ОСНОВНОЙ КОНТЕЙНЕР ===== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* ===== ВЕРХНИЙ БАННЕР ===== */
+        .header-banner {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header-banner p {
+            font-size: 1.4rem;
+            color: white;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            display: inline-block;
+            padding: 15px 35px;
+            border-radius: 60px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* ===== ДВУХКОЛОНОЧНАЯ СЕТКА ===== */
+        .two-columns {
+            display: flex;
+            gap: 35px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        /* ===== СТИЛИ МЕНЮ (САЙДБАР) ===== */
+        .sidebar {
+            flex: 0 0 280px;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 24px;
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            position: sticky;
+            top: 30px;
+            backdrop-filter: blur(5px);
+            transition: transform 0.2s;
+        }
+
+        .sidebar:hover {
+            transform: translateY(-5px);
+        }
+
+        .sidebar h2 {
+            background: linear-gradient(135deg, #2c3e50, #1a2632);
+            color: white;
+            padding: 20px 25px;
+            font-size: 1.5rem;
+            margin: 0;
+            border-bottom: 3px solid #3498db;
+            letter-spacing: 1px;
+        }
+
+        .menu {
+            list-style: none;
+            padding: 10px 0;
+            margin: 0;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .menu li {
+            border-left: 4px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .menu li:hover {
+            border-left-color: #3498db;
+            background: linear-gradient(90deg, #f0f7ff 0%, #ffffff 100%);
+        }
+
+        .menu li a {
+            display: block;
+            padding: 10px 20px;
+            color: #2c3e50;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .menu li a:hover {
+            color: #3498db;
+            padding-left: 25px;
+        }
+
+        /* Стили для ссылок внутри текста */
+        p a {
+            color: #2980b9;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 2px solid #3498db;
+            transition: all 0.2s ease;
+        }
+
+        p a:hover {
+            background: #3498db;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 20px;
+            text-decoration: none;
+            border-bottom: none;
+        }
+
+        /* ===== ОСНОВНОЙ КОНТЕНТ ===== */
+        .main-content {
+            flex: 1;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.25);
+            padding: 35px 40px;
+            transition: transform 0.2s;
+        }
+
+        .main-content:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Стили для заголовков h2 в контенте */
+        .main-content h2 {
+            font-size: 1.9rem;
+            color: #1a2632;
+            margin-top: 40px;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #e0e7ff;
+            position: relative;
+            scroll-margin-top: 90px;
+            transition: all 0.2s;
+        }
+
+        .main-content h2:first-of-type {
+            margin-top: 0;
+        }
+
+        /* Эффект для заголовков при наведении */
+        .main-content h2:hover {
+            border-bottom-color: #3498db;
+            padding-left: 15px;
+        }
+
+        /* Анимация при переходе по якорю (target) */
+        h2:target {
+            background: linear-gradient(120deg, #3498db 0%, #2c3e50 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 20px;
+            border-bottom: none;
+            animation: pulse 0.6s ease;
+            margin-top: 30px;
+            margin-bottom: 25px;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0.98);
+                opacity: 0.7;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Стили для параграфов */
+        .main-content p {
+            margin-bottom: 22px;
+            font-size: 1.05rem;
+            color: #2c3e50;
+            line-height: 1.7;
+            text-align: justify;
+        }
+
+        /* Добавляем иконку перед каждым описанием комбинации */
+        .main-content h2::before {
+            content: "⌨️ ";
+            font-size: 1.6rem;
+        }
+
+        /* Специальный стиль для первой секции "О комбинации клавиш" */
+        .main-content h2:first-of-type::before {
+            content: "ℹ️ ";
+        }
+
+        /* ===== АДАПТИВНОСТЬ ДЛЯ ПЛАНШЕТОВ И ТЕЛЕФОНОВ ===== */
+        @media (max-width: 900px) {
+            .two-columns {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                flex: auto;
+                width: 100%;
+                position: static;
+                margin-bottom: 25px;
+            }
+            
+            .menu {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+                padding: 15px;
+                max-height: none;
+            }
+            
+            .menu li {
+                border-left: none;
+                border-bottom: 2px solid transparent;
+            }
+            
+            .menu li:hover {
+                border-left-color: transparent;
+                border-bottom-color: #3498db;
+            }
+            
+            .menu li a {
+                padding: 8px 15px;
+            }
+            
+            .menu li a:hover {
+                padding-left: 15px;
+            }
+            
+            .main-content {
+                padding: 25px 20px;
+            }
+            
+            .main-content h2 {
+                font-size: 1.5rem;
+            }
+            
+            .header-banner p {
+                font-size: 1.1rem;
+                padding: 12px 25px;
+            }
+        }
+
+        /* ===== КАСТОМНАЯ ПРОКРУТКА ДЛЯ МЕНЮ ===== */
+        .menu::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .menu::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .menu::-webkit-scrollbar-thumb {
+            background: #3498db;
+            border-radius: 10px;
+        }
+
+        /* ===== ДОПОЛНИТЕЛЬНЫЕ ЭФФЕКТЫ ===== */
+        .main-content p:last-child {
+            margin-bottom: 0;
+        }
+        
+        /* Стили для ссылок внутри меню */
+        .menu li a:active {
+            color: #e67e22;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header-banner">
+            <p>⌨️ Комбинации клавиш для подготовки программиста ⌨️</p>
+            </div>
+
+        <div class="two-columns">
+            <!-- БОКОВОЕ МЕНЮ -->
+            <div class="sidebar">
+                <h2>📋 Меню</h2>
+                <ul class="menu">
+                    <li><a href="#n1">📌 О комбинации клавиш</a></li>
+                    <li><a href="#n2">🎯 Ctrl + G</a></li>
+                    <li><a href="#n3">⬆️⬇️ Alt + ↑/↓</a></li>
+                    <li><a href="#n4">💬 Ctrl + /</a></li>
+                    <li><a href="#n5">✏️ F2</a></li>
+                    <li><a href="#n6">🔍 F12</a></li>
+                    <li><a href="#n7">✨ Shift + Alt + F</a></li>
+                    <li><a href="#n8">📏 Alt + Z</a></li>
+                    <li><a href="#n9">▶️ F5</a></li>
+                    <li><a href="#n10">🔴 F9</a></li>
+                    <li><a href="#n11">⏭️ F10</a></li>
+                    <li><a href="#n12">💡 Ctrl + Space</a></li>
+                    <li><a href="#n13">🧠 Ctrl + Shift + Space</a></li>
+                    <li><a href="#n14">🔧 Alt + Enter</a></li>
+                    <li><a href="#n15">⚡ Alt + Ins</a></li>
+                    <li><a href="#n16">📤 Ctrl + W</a></li>
+                    <li><a href="#n17">📥 Ctrl + Shift + W</a></li>
+                    <li><a href="#n18">📂 Ctrl + E</a></li>
+                    <li><a href="#n19">🔄 Ctrl + R</a></li>
+                    <li><a href="#n20">📖 Ctrl + Q</a></li>
+                    <li><a href="#n21">💬 Ctrl + /</a></li>
+                    <li><a href="#n22">📦 Ctrl + Shift + /</a></li>
+                </ul>
+            </div>
+
+            <!-- ОСНОВНОЙ КОНТЕНТ -->
+            <div class="main-content">
+                <h2 id="n1">О комбинации клавиш</h2>
+                <p>
+                    Программисту комбинации клавиш (горячие клавиши) нужны для ускорения работы в разных контекстах: в операционной системе, в редакторах кода и в инструментах для управления версиями. 
+                </p>
+
+                <h2 id="n2">Ctrl + G</h2>
+                <p>Команда для перехода к строке с заданным номером. Нужно нажать комбинацию, затем ввести номер строки.</p>
+
+                <h2 id="n3">Alt + ↑/↓</h2>
+                <p>Команда предназначена для перемещения строки вверх или вниз.</p>
+                
+                <h2 id="n4">Ctrl + /</h2>
+                <p>Команда предназначена для закомментирования или раскомментирования строки.</p>
+                
+                <h2 id="n5">F2</h2>
+                <p>Команда предназначена для переименования переменной. Переименовываются все переменные с таким названием только внутри блока, не внутри всего открытого файла.</p>
+                
+                <h2 id="n6">F12</h2>
+                <p>Команда предназначена для перехода к объявлению выделенной переменной, функции или метода. Если объявление в другом файле, комбинация всё равно перенесёт.</p>
+                
+                <h2 id="n7">Shift + Alt + F</h2>
+                <p>Команда предназначена для отформатирования документа — расстановки по местам блоков и скобок. </p>
+                
+                <h2 id="n8">Alt + Z</h2>
+                <p>Команда предназначена для включения или выключения переноса слов, если строки кода или текст не вмещаются в редактор по ширине.</p>
+                
+                <h2 id="n9">F5</h2> 
+                <p>Команда предназначена для запуска программы с возможностью отладки или продолжить выполнение программы после точки останова.</p>
+                
+                <h2 id="n10">F9</h2>
+                <p>Команда предназначена для установки или исключения точки останова.</p>
+                
+                <h2 id="n11">F10</h2>
+                <p>Команда предназначена для выполнения кода без захода в метод.</p>
+                
+                <h2 id="n12">Ctrl + Space</h2>
+                <p>Команда предназначена для стандартного автодополнения кода.</p>
+                
+                <h2 id="n13">Ctrl + Shift + Space</h2>
+                <p>Команда предназначена для умного автодополнения кода.</p>
+                
+                <h2 id="n14">Alt + Enter</h2>
+                <p>Команда предназначена для показа возможных вариантов исправления.</p>
+                
+                <h2 id="n15">Alt + Ins</h2>
+                <p>Команда предназначена для генерации кода.</p>
+                
+                <h2 id="n16">Ctrl + W</h2>
+                <p>Команда предназначена для расширения области выделения.</p>
+                
+                <h2 id="n17">Ctrl + Shift + W</h2>
+                <p>Команда предназначена для уменьшения области выделения.</p>
+                
+                <h2 id="n18">Ctrl + E</h2>
+                <p>Команда предназначена для списка недавних файлов.</p>
+                
+                <h2 id="n19">Ctrl + R</h2>
+                <p>Команда предназначена для замены.</p>
+                
+                <h2 id="n20">Ctrl + Q</h2>
+                <p>Команда предназначена для быстрого просмотра документации.</p>
+                
+                <h2 id="n21">Ctrl + /</h2>
+                <p>Команда предназначена для того, чтобы закомментировать/раскомментировать строку.</p>
+                
+                <h2 id="n22">Ctrl + Shift + /</h2>
+                <p>Команда предназначена для того, чтобы закомментировать/раскомментировать блок кода.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
